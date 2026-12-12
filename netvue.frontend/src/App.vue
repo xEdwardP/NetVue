@@ -3,7 +3,7 @@
   import BookForm from './features/books/components/BookForm.vue'
   import BookList from './features/books/components/BookList.vue'
   import { sampleBooks } from './features/books/data/sample-books'
-  import type { Book } from './features/books/models/book'
+  import type { Book, BookStatus } from './features/books/models/book'
 
   const books = ref<Book[]>([...sampleBooks])
   let nextBookId = Math.max(0, ...sampleBooks.map(book => book.id)) + 1
@@ -18,12 +18,18 @@
 
     nextBookId += 1
   }
+
+  function changeBookStatus(bookId: number, status: BookStatus) {
+    const book = books.value.find(book => book.id === bookId)
+
+    if (book) book.status = status
+  }
 </script>
 
 <template>
   <main>
     <h1>Catálogo de libros</h1>
     <BookForm @add="addBook" />
-    <BookList :books="books" />
+    <BookList :books="books" @change-status="changeBookStatus" />
   </main>
 </template>

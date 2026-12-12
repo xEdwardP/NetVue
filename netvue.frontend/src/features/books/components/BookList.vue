@@ -10,6 +10,21 @@
     reading: 'Leyendo',
     read: 'Leído',
   }
+
+  const emit = defineEmits<{
+    changeStatus: [bookId: number, status: BookStatus]
+  }>()
+
+  const nextStatus: Record<'pending' | 'reading', BookStatus> = {
+    pending: 'reading',
+    reading: 'read',
+  }
+
+  function advanceStatus(book: Book) {
+    if (book.status === 'read') return
+
+    emit('changeStatus', book.id, nextStatus[book.status])
+  }
 </script>
 
 <template>
@@ -19,6 +34,7 @@
         <th scope="col">Título</th>
         <th scope="col">Autor</th>
         <th scope="col">Estado</th>
+        <th scope="col">Acciones</th>
       </tr>
     </thead>
     <tbody>
@@ -26,6 +42,11 @@
         <td>{{ book.title }}</td>
         <td>{{ book.author }}</td>
         <td>{{ statusLabels[book.status] }}</td>
+        <td>
+          <button v-if="book.status !== 'read'" type="button" @click="advanceStatus(book)">
+            Marcar como {{ statusLabels[nextStatus[book.status]].toLowerCase() }}
+          </button>
+        </td>
       </tr>
     </tbody>
   </table>
