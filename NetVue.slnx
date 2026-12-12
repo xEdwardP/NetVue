@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="NetVue.Frontend/netvue.frontend.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+</Solution>
