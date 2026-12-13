@@ -1,22 +1,33 @@
 <script setup lang="ts">
   import { ref } from 'vue'
-
-  const title = ref('')
-  const author = ref('')
+  import type { Book } from '../models/book'
 
   const emit = defineEmits<{
-    add: [book: { title: string; author: string }]
+    add: [details: Pick<Book, 'title' | 'author'>]
+    save: [bookId: number, details: Pick<Book, 'title' | 'author'>]
   }>()
 
+  const props = defineProps<{
+    bookToEdit?: Book | null
+  }>()
+
+  const title = ref(props.bookToEdit?.title ?? '')
+  const author = ref(props.bookToEdit?.author ?? '')
+
   function submitBook() {
-    const book = {
+    const details = {
       title: title.value.trim(),
       author: author.value.trim(),
     }
 
-    if (!book.title || !book.author) return
+    if (!details.title || !details.author) return
 
-    emit('add', book)
+    if (props.bookToEdit) {
+      emit('save', props.bookToEdit.id, details)
+      return
+    }
+
+    emit('add', details)
     title.value = ''
     author.value = ''
   }
@@ -33,7 +44,9 @@
       <label for="book-author">Autor</label>
       <input id="book-author" v-model="author" type="text" required />
 
-      <button type="submit">Agregar libro</button>
+      <button type="submit">
+        {{ bookToEdit ? 'Guardar cambios' : 'Agregar libro' }}
+      </button>
     </div>
   </form>
 </template>

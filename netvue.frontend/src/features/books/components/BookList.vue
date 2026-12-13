@@ -13,6 +13,8 @@
 
   const emit = defineEmits<{
     changeStatus: [bookId: number, status: BookStatus]
+    remove: [bookId: number]
+    edit: [bookId: number]
   }>()
 
   const nextStatus: Record<'pending' | 'reading', BookStatus> = {
@@ -46,6 +48,8 @@
           <button v-if="book.status !== 'read'" type="button" @click="advanceStatus(book)">
             Marcar como {{ statusLabels[nextStatus[book.status]].toLowerCase() }}
           </button>
+          <button type="button" @click="emit('remove', book.id)">Eliminar</button>
+          <button type="button" @click="emit('edit', book.id)">Editar</button>
         </td>
       </tr>
     </tbody>

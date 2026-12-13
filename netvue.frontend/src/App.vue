@@ -6,6 +6,8 @@
   import type { Book, BookStatus } from './features/books/models/book'
 
   const books = ref<Book[]>([...sampleBooks])
+  const bookToEdit = ref<Book | null>(null)
+
   let nextBookId = Math.max(0, ...sampleBooks.map(book => book.id)) + 1
 
   function addBook({ title, author }: Pick<Book, 'title' | 'author'>) {
@@ -24,12 +26,40 @@
 
     if (book) book.status = status
   }
+
+  function removeBook(bookId: number) {
+    books.value = books.value.filter(book => book.id !== bookId)
+
+    if (bookToEdit.value?.id === bookId) {
+      bookToEdit.value = null
+    }
+  }
+
+  function startEditing(bookId: number) {
+    bookToEdit.value = books.value.find(book => book.id === bookId) ?? null
+  }
+
+  function saveBook(bookId: number, { title, author }: Pick<Book, 'title' | 'author'>) {
+    const book = books.value.find(book => book.id === bookId)
+
+    if (book) {
+      book.title = title
+      book.author = author
+    }
+    bookToEdit.value = null
+  }
 </script>
 
 <template>
   <main>
     <h1>Catálogo de libros</h1>
-    <BookForm @add="addBook" />
-    <BookList :books="books" @change-status="changeBookStatus" />
+    <BookForm :key="bookToEdit?.id ?? 'new'"
+              :book-to-edit="bookToEdit"
+              @add="addBook"
+              @save="saveBook" />
+    <BookList :books="books"
+              @change-status="changeBookStatus"
+              @remove="removeBook"
+              @edit="startEditing" />
   </main>
 </template>
