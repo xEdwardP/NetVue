@@ -1,5 +1,8 @@
 <Solution>
-  <Project Path="NetVue.Frontend/netvue.frontend.esproj">
+  <Project Path="NetVue.Api/NetVue.Api.csproj" Id="27e3533e-0366-4c78-98f3-a1e6cb470455" />
+  <Project Path="NetVue.Application/NetVue.Application.csproj" Id="84b39969-ca38-45d3-a241-b261d817443e" />
+  <Project Path="NetVue.Data/NetVue.Data.csproj" Id="badeff74-ee6c-4b09-8f23-0e0a0c9d3090" />
+  <Project Path="NetVue.Frontend/netvue.frontend.esproj" DisplayName="NetVue.Frontend">
     <Build />
     <Deploy />
   </Project>

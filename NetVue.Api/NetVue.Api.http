@@ -1,0 +1,11 @@
+@NetVue.Api_HostAddress = http://localhost:5138
+
+GET {{NetVue.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{NetVue.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
