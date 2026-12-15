@@ -1,8 +1,9 @@
 import { defineConfig } from 'vite';
 import plugin from '@vitejs/plugin-vue';
+import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  plugins: [plugin()],
+  plugins: [plugin(), tailwindcss()],
   server: {
     port: 63113,
     proxy: {

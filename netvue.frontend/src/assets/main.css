@@ -1,35 +1,41 @@
-@import './base.css';
+@import 'tailwindcss';
 
-#app {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  font-weight: normal;
+@theme {
+  --color-catalog-background: #101828;
+  --color-catalog-panel: #182337;
+  --color-catalog-border: #35445d;
+  --color-catalog-text: #f1f5fc;
+  --color-catalog-muted: #b2c0d5;
 }
 
-a,
-.green {
-  text-decoration: none;
-  color: hsla(160, 100%, 37%, 1);
-  transition: 0.4s;
-  padding: 3px;
-}
-
-@media (hover: hover) {
-  a:hover {
-    background-color: hsla(160, 100%, 37%, 0.2);
+@layer base {
+  html {
+    color-scheme: dark;
   }
-}
 
-@media (min-width: 1024px) {
   body {
-    display: flex;
-    place-items: center;
+    @apply min-w-0 bg-catalog-background text-catalog-text antialiased;
   }
 
-  #app {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding: 0 2rem;
+  :is(button, input, select):focus-visible {
+    @apply outline-2 outline-offset-2 outline-indigo-400;
+  }
+
+  button:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+}
+
+@layer components {
+  .catalog-input {
+    @apply min-w-0 rounded-lg border border-catalog-border bg-catalog-background px-3 py-2.5 text-sm text-catalog-text placeholder:text-catalog-muted;
+  }
+
+  .catalog-primary-button {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white enabled:cursor-pointer enabled:hover:bg-indigo-500;
+  }
+
+  .catalog-row-button {
+    @apply inline-flex size-11 shrink-0 items-center justify-center rounded-lg enabled:cursor-pointer enabled:hover:brightness-125;
   }
 }

@@ -1,11 +1,24 @@
 import type { Book, BookStatus } from '../models/book'
 
+const loadRetryDelays = [500, 1000, 2000, 4000]
+const retryableLoadStatuses = [500, 502, 503, 504]
+
 export async function getBooks(): Promise<Book[]> {
-  const response = await fetch('/api/books')
+  for (let attempt = 0; ; attempt++) {
+    const retryDelay = loadRetryDelays[attempt]
+    const response = await fetch('/api/books').catch((error: unknown) => {
+      if (retryDelay === undefined || !(error instanceof TypeError)) throw error
+      return undefined
+    })
 
-  if (!response.ok) throw new Error(`GET /api/books failed with HTTP ${response.status}`)
+    if (response?.ok) return response.json()
 
-  return response.json()
+    if (response && (retryDelay === undefined || !retryableLoadStatuses.includes(response.status))) {
+      throw new Error(`GET /api/books failed with HTTP ${response.status}`)
+    }
+
+    await new Promise<void>(resolve => setTimeout(resolve, retryDelay))
+  }
 }
 
 export async function createBook(details: Pick<Book, 'title' | 'author'>): Promise<Book> {
