@@ -3,6 +3,7 @@
 
   defineProps<{
     books: readonly Book[]
+    busy?: boolean
   }>()
 
   const statusLabels: Record<BookStatus, string> = {
@@ -45,11 +46,11 @@
         <td>{{ book.author }}</td>
         <td>{{ statusLabels[book.status] }}</td>
         <td>
-          <button v-if="book.status !== 'read'" type="button" @click="advanceStatus(book)">
+          <button v-if="book.status !== 'read'" type="button" :disabled="busy" @click="advanceStatus(book)">
             Marcar como {{ statusLabels[nextStatus[book.status]].toLowerCase() }}
           </button>
-          <button type="button" @click="emit('remove', book.id)">Eliminar</button>
-          <button type="button" @click="emit('edit', book.id)">Editar</button>
+          <button type="button" :disabled="busy" @click="emit('remove', book.id)">Eliminar</button>
+          <button type="button" :disabled="busy" @click="emit('edit', book.id)">Editar</button>
         </td>
       </tr>
     </tbody>

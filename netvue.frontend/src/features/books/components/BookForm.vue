@@ -9,6 +9,7 @@
 
   const props = defineProps<{
     bookToEdit?: Book | null
+    busy?: boolean
   }>()
 
   const title = ref(props.bookToEdit?.title ?? '')
@@ -28,8 +29,6 @@
     }
 
     emit('add', details)
-    title.value = ''
-    author.value = ''
   }
 </script>
 
@@ -37,14 +36,14 @@
   <form @submit.prevent="submitBook">
     <div>
       <label for="book-title">Título</label>
-      <input id="book-title" v-model="title" type="text" required />
+      <input id="book-title" v-model="title" type="text" :disabled="busy" required />
     </div>
 
     <div>
       <label for="book-author">Autor</label>
-      <input id="book-author" v-model="author" type="text" required />
+      <input id="book-author" v-model="author" type="text" :disabled="busy" required />
 
-      <button type="submit">
+      <button type="submit" :disabled="busy">
         {{ bookToEdit ? 'Guardar cambios' : 'Agregar libro' }}
       </button>
     </div>
